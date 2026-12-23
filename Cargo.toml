@@ -1,0 +1,30 @@
+[package]
+name = "luely"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Open-source AI overlay for Linux: live answers for your screen and conversations, hidden from screen capture where the desktop supports it"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/davidrencse/luely"
+
+[features]
+default = ["speech"]
+# Local speech recognition (whisper.cpp). Needs cmake and a C++ compiler to build.
+speech = ["dep:whisper-rs"]
+# For capture tests only: keeps the marker strip on screen and takes the app id from LUELY_APP_ID.
+test-marker = []
+
+[dependencies]
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "wayland", "x11", "markdown", "tokio", "advanced"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", features = ["json"] }
+whisper-rs = { version = "0.16", optional = true }
+x11rb = { version = "0.14", features = ["composite", "render"] }
+zbus = "5"
+
+[profile.release]
+lto = "thin"
+strip = true
